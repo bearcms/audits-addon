@@ -455,7 +455,7 @@ class Utilities
         // curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, 0);
         $content = curl_exec($ch);
         $httpCode = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
+        //curl_close($ch); not needed since PHP 8.0
         return ['status' => (int) $httpCode, 'content' => ($returnContent ? (string) $content : null)];
     }
 
